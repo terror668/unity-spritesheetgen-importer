@@ -30,7 +30,7 @@ static class PackageTests
     {
         JsonValue manifest = JsonParser.Parse(Read("package.json"));
         Assert.Equal("com.terror668.spritesheetgen-importer", manifest["name"].Text);
-        Assert.Equal("1.0.0", manifest["version"].Text);
+        Assert.Equal("1.0.1", manifest["version"].Text);
         Assert.Equal("2021.3", manifest["unity"].Text);
         Assert.Equal("MIT", manifest["license"].Text);
         Assert.Equal("SpriteSheetGen Importer", manifest["displayName"].Text);
@@ -43,9 +43,9 @@ static class PackageTests
     public static void VersionIsConsistentEverywhere()
     {
         string readme = Read("README.md"), changelog = Read("CHANGELOG.md");
-        Assert.Contains("## 1.0.0", changelog);
-        Assert.Contains("unity-spritesheetgen-importer.git#v1.0.0", readme);
-        Assert.True(Read("Editor/SpriteSheetGenImporter.cs").Contains("Version = \"1.0.0\""));
+        Assert.Contains("## 1.0.1", changelog);
+        Assert.Contains("unity-spritesheetgen-importer.git#v1.0.1", readme);
+        Assert.True(Read("Editor/SpriteSheetGenImporter.cs").Contains("Version = \"1.0.1\""));
     }
 
     [Test]

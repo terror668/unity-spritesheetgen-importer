@@ -1,6 +1,6 @@
 {
   "name": "com.terror668.spritesheetgen-importer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "SpriteSheetGen Importer",
   "description": "Slices Unity 2D sprite sheets from TexturePacker JSON (hash/array), Aseprite JSON, SpriteSheetGen export.json or uniform-grid metadata. No third-party dependencies, no network.",
   "unity": "2021.3",

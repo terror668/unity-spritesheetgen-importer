@@ -178,9 +178,12 @@ namespace SpriteSheetGen.Importer.Parsing
             if (string.IsNullOrEmpty(name)) throw Check.Sheet.At("frame name").Fail("must be a non-empty string, got " + (name == null ? "null" : "\"\""));
             Context ctx = Check.Sheet.At("frame \"" + name + "\"");
             JsonValue src = Check.Object(data, ctx);
-            SheetRect frame = Check.Rect(src["frame"], ctx.At("frame"));
+            // TexturePacker describes a rotated frame upright: frame.w and frame.h are the sprite's own size.
+            SheetRect upright = Check.Rect(src["frame"], ctx.At("frame"));
             bool rotated = src["rotated"].IsBool && src["rotated"].Bool;
             bool trimmed = src["trimmed"].IsBool && src["trimmed"].Bool;
+            // Packed rotated, the frame lies on its side in the sheet, where it takes up height × width.
+            SheetRect frame = rotated ? new SheetRect(upright.X, upright.Y, upright.H, upright.W) : upright;
             SheetSize sourceSize;
             SheetRect spriteSourceSize;
             // Only a trimmed frame says where it sits in its untrimmed image.
@@ -188,17 +191,17 @@ namespace SpriteSheetGen.Importer.Parsing
             {
                 sourceSize = Check.Size(src["sourceSize"], ctx.At("sourceSize"));
                 spriteSourceSize = Check.Rect(src["spriteSourceSize"], ctx.At("spriteSourceSize"));
-                double w = rotated ? frame.H : frame.W;
-                double h = rotated ? frame.W : frame.H;
+                double w = upright.W;
+                double h = upright.H;
                 if (spriteSourceSize.W != w || spriteSourceSize.H != h)
-                    throw ctx.Fail("spriteSourceSize (" + spriteSourceSize.W + "×" + spriteSourceSize.H + ") must match the " + (rotated ? "rotated " : "") + "frame (" + w + "×" + h + ")");
+                    throw ctx.Fail("spriteSourceSize (" + spriteSourceSize.W + "×" + spriteSourceSize.H + ") must match the frame (" + w + "×" + h + (rotated ? ", as TexturePacker writes a rotated frame: upright" : "") + ")");
                 if (spriteSourceSize.X + w > sourceSize.W || spriteSourceSize.Y + h > sourceSize.H)
                     throw ctx.Fail("the trimmed frame (" + w + "×" + h + " at " + spriteSourceSize.X + "," + spriteSourceSize.Y + ") does not fit inside sourceSize (" + sourceSize.W + "×" + sourceSize.H + ")");
             }
             else
             {
-                sourceSize = new SheetSize(frame.W, frame.H);
-                spriteSourceSize = new SheetRect(0, 0, frame.W, frame.H);
+                sourceSize = new SheetSize(upright.W, upright.H);
+                spriteSourceSize = new SheetRect(0, 0, upright.W, upright.H);
             }
             bool hasPivot = HasValue(src, "pivot");
             JsonValue rawPivot = hasPivot ? src["pivot"] : HasValue(src, "anchor") ? src["anchor"] : JsonValue.Null;

@@ -45,6 +45,15 @@ static class SlicerTests
     }
 
     [Test]
+    public static void RotatedFramesOfARealExportAreSkippedAndTheRestSliced()
+    {
+        SlicePlan plan = Slicer.Plan(SpriteSheetParser.Parse(Fixture.Text("texturepacker-rotated.json")), 1896, 1279);
+        Assert.Equal("3,bar,followpoint,reversearrow", string.Join(",", plan.Sprites.Select(s => s.Name)));
+        Assert.Equal("0.png,1.png,score-0.png,barend.png,errormeterbar.png,hpbarmid.png", string.Join(",", plan.Skipped));
+        Assert.Equal(new SheetRect(1721, 24, 69, 88), plan.Sprites[0].Rect);
+    }
+
+    [Test]
     public static void FrameOutsideTheTextureIsRejected()
     {
         SheetException e = Assert.Throws<SheetException>(() => Slicer.Plan(Hash(), 50, 64));

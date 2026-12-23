@@ -23,16 +23,59 @@ static class TexturePackerTests
     }
 
     [Test]
-    public static void RotatedTrimmedFrameValidatesAgainstSwappedAxes()
+    public static void RotatedFrameIsReadUprightAndLiesOnItsSideInTheSheet()
     {
         SheetFrame rotated = Hash().Frames[2];
         Assert.True(rotated.Rotated && rotated.Trimmed);
+        // TexturePacker writes the frame 28×30, upright; in the sheet it is 30 wide and 28 high.
+        Assert.Equal(new SheetRect(60, 0, 30, 28), rotated.Frame);
         Assert.Equal(new SheetRect(1, 2, 28, 30), rotated.SpriteSourceSize);
+        Assert.Equal(new SheetSize(32, 32), rotated.SourceSize);
+    }
+
+    [Test]
+    public static void RotatedFrameIsRejectedWhenSpriteSourceSizeIsNotTheUprightFrame()
+    {
+        // Swapping the axes of the rotated frame is not how TexturePacker writes one.
         string bad = Fixture.Text("texturepacker-hash.json").Replace(@"""spriteSourceSize"": { ""x"": 1, ""y"": 2, ""w"": 28, ""h"": 30 }", @"""spriteSourceSize"": { ""x"": 1, ""y"": 2, ""w"": 30, ""h"": 28 }");
         SheetException e = Assert.Throws<SheetException>(() => SpriteSheetParser.Parse(bad));
         Assert.Equal(SheetErrorCode.InvalidSheet, e.Code);
         Assert.Equal("frame \"hero_run_10.png\"", e.Path);
-        Assert.Contains("must match the rotated frame (28×30)", e.Message);
+        Assert.Contains("must match the frame (28×30, as TexturePacker writes a rotated frame: upright)", e.Message);
+    }
+
+    [Test]
+    public static void RealExportWithRotatedFramesParses()
+    {
+        // Ten frames of a real TexturePacker export, five of them packed rotated.
+        SpriteSheet sheet = SpriteSheetParser.Parse(Fixture.Text("texturepacker-rotated.json"));
+        Assert.Equal(10, sheet.Frames.Count);
+        SheetFrame zero = sheet.Frames[0];
+        Assert.Equal("0.png", zero.Name);
+        Assert.Equal(new SheetRect(740, 1071, 89, 73), zero.Frame);
+        Assert.Equal(new SheetRect(13, 6, 73, 89), zero.SpriteSourceSize);
+        Assert.Equal(new SheetSize(100, 100), zero.SourceSize);
+        SheetFrame bar = sheet.Frames[4];
+        Assert.Equal("errormeterbar.png", bar.Name);
+        Assert.True(bar.Rotated && !bar.Trimmed);
+        Assert.Equal(new SheetRect(331, 1262, 300, 8), bar.Frame);
+        Assert.Equal(new SheetSize(8, 300), bar.SourceSize);
+        Assert.Equal(new SheetRect(1721, 1167, 69, 88), sheet.Frames[6].Frame);
+        Assert.Equal("score", string.Join(",", sheet.Animations.Select(a => a.Name)));
+        Assert.Equal("score-0.png", string.Join(",", sheet.Animations[0].Frames));
+    }
+
+    [Test]
+    public static void RotatedFramesAreMeasuredAgainstTheSheetAsTheyLieInIt()
+    {
+        // 8×300 at y 1262 would run past the bottom of a sheet 1279 high; on its side it is 300×8 and fits.
+        SpriteSheetParser.Parse(Fixture.Text("texturepacker-rotated.json"));
+        string shorter = Fixture.Text("texturepacker-rotated.json").Replace(@"""size"": {""w"": 1896, ""h"": 1279}", @"""size"": {""w"": 1896, ""h"": 1269}");
+        SheetException e = Assert.Throws<SheetException>(() => SpriteSheetParser.Parse(shorter));
+        Assert.Equal(SheetErrorCode.InvalidSheet, e.Code);
+        Assert.Contains("Frame \"errormeterbar.png\" extends outside the 1896×1269 sheet", e.Message);
+        string narrower = Fixture.Text("texturepacker-rotated.json").Replace(@"""size"": {""w"": 1896, ""h"": 1279}", @"""size"": {""w"": 630, ""h"": 1279}");
+        Assert.Contains("Frame \"0.png\" extends outside the 630×1279 sheet", Assert.Throws<SheetException>(() => SpriteSheetParser.Parse(narrower)).Message);
     }
 
     [Test]

@@ -83,7 +83,7 @@ namespace SpriteSheetGen.Importer.Parsing
         /// <summary>Frame name, unique in its sheet (TexturePacker's "filename").</summary>
         public string Name { get; }
 
-        /// <summary>Where the frame sits in the sheet image, origin top-left. For rotated frames this is the rectangle after rotation.</summary>
+        /// <summary>Where the frame sits in the sheet image, origin top-left. For rotated frames this is the rectangle after rotation, h × w.</summary>
         public SheetRect Frame { get; }
 
         /// <summary>The source image was rotated 90° clockwise when packed.</summary>
