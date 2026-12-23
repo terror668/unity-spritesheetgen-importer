@@ -1,0 +1,1 @@
+{ "frames": [ { "filename": "dup.png", "frame": { "x": 0, "y": 0, "w": 1, "h": 1 } }, { "filename": "dup.png", "frame": { "x": 1, "y": 0, "w": 1, "h": 1 } } ], "meta": { "image": "d.png" } }

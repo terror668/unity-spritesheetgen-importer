@@ -1,0 +1,16 @@
+{
+  "processor": "0.1.1",
+  "sourceFrames": 8,
+  "decodedFrames": 8,
+  "frameCount": 8,
+  "fps": 10,
+  "width": 64,
+  "height": 40,
+  "frameWidth": 16,
+  "frameHeight": 20,
+  "columns": 4,
+  "rows": 2,
+  "animationName": "knight_attack",
+  "settings": { "start": 0, "end": 8, "count": 8, "dedupe": true, "align": true, "padding": 2, "columns": 4, "ends": true },
+  "files": ["sheet.png", "sheet.json", "animation.tres", "export.json"]
+}

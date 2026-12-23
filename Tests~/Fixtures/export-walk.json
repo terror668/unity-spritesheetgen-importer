@@ -1,0 +1,16 @@
+{
+  "processor": "0.1.1",
+  "sourceFrames": 8,
+  "decodedFrames": 8,
+  "frameCount": 8,
+  "fps": 10,
+  "width": 128,
+  "height": 20,
+  "frameWidth": 16,
+  "frameHeight": 20,
+  "columns": 8,
+  "rows": 1,
+  "animationName": "knight_walk",
+  "settings": { "start": 0, "end": 8, "count": 8, "dedupe": true, "align": true, "padding": 2, "columns": 0, "ends": false },
+  "files": ["sheet.png", "sheet.json", "animation.tres", "export.json"]
+}

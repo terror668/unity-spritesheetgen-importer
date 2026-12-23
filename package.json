@@ -1,0 +1,33 @@
+{
+  "name": "com.terror668.spritesheetgen-importer",
+  "version": "1.0.0",
+  "displayName": "SpriteSheetGen Importer",
+  "description": "Slices Unity 2D sprite sheets from TexturePacker JSON (hash/array), Aseprite JSON, SpriteSheetGen export.json or uniform-grid metadata. No third-party dependencies, no network.",
+  "unity": "2021.3",
+  "license": "MIT",
+  "author": {
+    "name": "terror668"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/terror668/unity-spritesheetgen-importer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/terror668/unity-spritesheetgen-importer/issues"
+  },
+  "homepage": "https://github.com/terror668/unity-spritesheetgen-importer#readme",
+  "keywords": [
+    "sprite",
+    "spritesheet",
+    "sprite-sheet",
+    "texture-atlas",
+    "texturepacker",
+    "aseprite",
+    "2d",
+    "importer"
+  ],
+  "category": "2D",
+  "dependencies": {
+    "com.unity.2d.sprite": "1.0.0"
+  }
+}

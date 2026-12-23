@@ -1,0 +1,14 @@
+# .NET build output of the test projects
+bin/
+obj/
+.vs/
+.idea/
+*.user
+.DS_Store
+# Unity project folders, should the package be developed inside a project
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+[Uu]serSettings/

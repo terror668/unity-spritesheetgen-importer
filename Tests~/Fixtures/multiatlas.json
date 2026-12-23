@@ -1,0 +1,14 @@
+{
+  "textures": [
+    {
+      "image": "atlas.png",
+      "format": "RGBA8888",
+      "size": { "w": 64, "h": 32 },
+      "scale": "1",
+      "frames": [
+        { "filename": "coin_0.png", "frame": { "x": 0, "y": 0, "w": 16, "h": 16 }, "rotated": false, "trimmed": false, "spriteSourceSize": { "x": 0, "y": 0, "w": 16, "h": 16 }, "sourceSize": { "w": 16, "h": 16 } }
+      ]
+    }
+  ],
+  "meta": { "app": "phaser3", "version": "1", "image": "atlas.png", "format": "RGBA8888", "scale": "1" }
+}
